@@ -1,6 +1,6 @@
 {
   "name": "ha-wero-card",
-  "version": "1.14.6",
+  "version": "1.14.7",
   "description": "Lovelace card for Home Assistant displaying a Wero payment QR code, no CDN.",
   "private": true,
   "repository": {
