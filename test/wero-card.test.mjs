@@ -862,6 +862,41 @@ test("editor: the language choice starts with Automatic (no language in the YAML
   }
 });
 
+test("editor: schema and labels set again once the language's translations are in", async () => {
+  if (!ctx.customElements.get("ha-form")) ctx.customElements.define("ha-form", {});
+  const prevCreate = ctx.document.createElement;
+  ctx.document.createElement = () => ({ addEventListener() {} });
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...ctx.WeroI18n.fr };
+  for (const k of Object.keys(fr)) ctx.WeroI18n.fr[k] = ctx.WeroI18n.en[k];
+  try {
+    const editor = new (ctx.customElements.get("wero-card-editor"))();
+    editor.appendChild = () => {};
+    editor.dispatchEvent = () => {};
+    editor.setConfig({ url: URL_ });
+    await new Promise((r) => setImmediate(r));
+    editor.hass = { language: "fr" };
+    const form = editor._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "language" }), ctx.WeroI18n.en.ed_language);
+    Object.assign(ctx.WeroI18n.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    editor.setConfig({ url: URL_ });
+    await new Promise((r) => setImmediate(r));
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.ok(JSON.stringify(form.schema).includes(JSON.stringify(fr.ed_language_auto)));
+    assert.equal(form.computeLabel({ name: "language" }), fr.ed_language);
+    // Nothing changed: neither is set again.
+    const same = form.schema;
+    editor.hass = { language: "fr" };
+    assert.equal(form.schema, same);
+  } finally {
+    Object.assign(ctx.WeroI18n.fr, fr);
+    ctx.document.createElement = prevCreate;
+  }
+});
+
 test("mini card i18n: new strings in every language, and a translated picker entry", () => {
   const i18n = ctx.WeroI18n;
   for (const lang of ["en", ...LANGS]) {
@@ -1197,4 +1232,17 @@ test("README: the Wero logo row comes right after the repo's own logo", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   assert.match(readme, /images\/icon\.svg"[^\n]*<\/p>\n\n<p align="center"><a href="https:\/\/wero-wallet\.eu"><img src="[^"]*images\/wero\.svg"/);
   assert.ok(readFileSync(new URL("../images/wero.svg", import.meta.url), "utf8").startsWith("<svg"));
+});
+
+test("charter: no filled button — off the banner, the buttons keep a see-through face at rest; info rows have a 10 px radius", () => {
+  for (const html of [render({}), render({ illustration: true })]) {
+    const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+    for (const [, sel, body] of css.matchAll(/([^{}]*(?:button|#copy|\.zoom)[^{}]*)\{([^}]*)\}/g)) {
+      // The frosted buttons sitting on the illustrated banner keep their face (ha-* charter).
+      if (/:hover|\.hact/.test(sel)) continue;
+      const bg = body.match(/background(?:-color)?:\s*([^;]+)/);
+      if (bg) assert.match(bg[1].trim(), /^(none|transparent)$/, `${sel.trim()} is filled: ${bg[1]}`);
+    }
+    assert.match(css, /\.info-row \{[^}]*border-radius: 10px/);
+  }
 });
