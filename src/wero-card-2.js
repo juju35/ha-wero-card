@@ -424,7 +424,8 @@ ${c.illustration ? WERO_BANNER_STYLE : ''}
   connectedCallback() {
     if (typeof ResizeObserver === 'function') {
       this._resize ??= new ResizeObserver((entries) => {
-        var w = Math.round(entries[entries.length - 1].contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        var w = entries[entries.length - 1].contentRect.width;
         if (w === this._fitWidth) return;
         this._fitWidth = w;
         cancelAnimationFrame(this._fitFrame);
