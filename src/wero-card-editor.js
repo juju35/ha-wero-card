@@ -70,12 +70,16 @@ export class WeroCardEditor extends HTMLElement {
     });
   }
 
-  // Rebuilt only when the editor's language changes
+  // Rebuilt only when the editor's language or its translated labels change, e.g. once the language's
+  // translations have loaded after a first render in English (scripts/i18n-split.mjs), with a new label
+  // function so that the field names are translated again as well.
   _syncSchema() {
-    var lang = weroResolveLang(this._hass?.language);
-    if (this._schemaLang === lang) return;
-    this._schemaLang = lang;
-    this._form.schema = this._schema();
+    var schema = this._schema();
+    var key = JSON.stringify([weroResolveLang(this._hass?.language), schema]);
+    if (this._schemaKey === key) return;
+    this._schemaKey = key;
+    this._form.computeLabel = (s) => this._t(`ed_${s.name}`);
+    this._form.schema = schema;
   }
 
   _t(key) {
@@ -90,8 +94,6 @@ export class WeroCardEditor extends HTMLElement {
       if (entities?.getConfigElement) await entities.getConfigElement();
     }
     var form = document.createElement('ha-form');
-    // The mini card adds its detail button after the logo toggle
-    form.computeLabel = (s) => this._t(`ed_${s.name}`);
     form.computeHelper = (s) => (s.name === 'url' ? this._t('ed_url_help') : undefined);
     form.addEventListener('value-changed', (ev) => this._valueChanged(ev));
     this.appendChild(form);
