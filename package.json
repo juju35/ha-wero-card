@@ -10,8 +10,8 @@
   "author": "juju35",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node --check dist/wero-card.js",
+    "build": "node scripts/build.mjs && node scripts/minify.mjs",
+    "check": "npm run build && node --check dist/wero-card.js",
     "screenshots": "node scripts/screenshots.mjs",
     "test": "node --test test/*.test.mjs"
   },
@@ -19,6 +19,7 @@
   "devDependencies": {
     "acorn": "^8.19.0",
     "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
     "jsqr": "^1.4.0",
     "playwright": "^1.56.1"
   }
