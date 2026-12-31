@@ -30,6 +30,7 @@ node --test test/*.test.mjs
 workflow (`gh workflow run release.yml`), when the maintainer asks for it. It publishes the version of `main` if it
 has no tag yet. The notes
 gather the CHANGELOG sections of every version since the previous tag.
+`release-notes.sh` opens them with a call for support (Buy Me a Coffee, a star): never write these in the CHANGELOG.
 **Never create a tag by hand.**
 `dist/` is **not** committed — the bundle is built in CI and attached to the release.
 
@@ -56,6 +57,7 @@ carries the new version, updated together in one commit:
 - **Brand logos**: right after the own logo, a centered `<p align="center">` row of the
   supported brands’ logos
   (`images/*.png|svg`), each linking to the brand site where relevant.
+- Keep the call for support under the logos (the Buy Me a Coffee button and a star, short): the Marketplace hides the badge row.
 - Keep image `width`/`height` bounded so it doesn't render oversized (HACS/Marketplace).
 - The README is consumed by the **homeassistant-projects** showcase site at build — keep its
   structure intact. Keep the **Marketplace** install section (badge/button, "Settings →
