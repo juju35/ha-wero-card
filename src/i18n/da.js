@@ -31,6 +31,7 @@ export default {
   st_received: 'Modtaget',
   st_off: 'Utilgængelig',
   ed_entity: 'Enhed for betalingsstatus (valgfri)',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustreret overskrift',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatisk (følger temaet)',

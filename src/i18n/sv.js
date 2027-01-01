@@ -31,6 +31,7 @@ export default {
   st_received: 'Mottagen',
   st_off: 'Otillgänglig',
   ed_entity: 'Entitet för betalningsstatus (valfri)',
+  ed_animations: 'Animationer',
   ed_illustration: 'Illustrerat sidhuvud',
   ed_illustration_theme: 'Illustrationstema',
   theme_auto: 'Automatiskt (följer temat)',

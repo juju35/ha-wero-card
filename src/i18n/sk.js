@@ -31,6 +31,7 @@ export default {
   st_received: 'Prijaté',
   st_off: 'Nedostupné',
   ed_entity: 'Entita stavu platby (voliteľné)',
+  ed_animations: 'Animácie',
   ed_illustration: 'Ilustrovaná hlavička',
   ed_illustration_theme: 'Téma ilustrácie',
   theme_auto: 'Automaticky (podľa témy)',

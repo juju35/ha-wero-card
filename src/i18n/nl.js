@@ -31,6 +31,7 @@ export default {
   st_received: 'Ontvangen',
   st_off: 'Niet beschikbaar',
   ed_entity: 'Entiteit voor betaalstatus (optioneel)',
+  ed_animations: 'Animaties',
   ed_illustration: 'Geïllustreerde koptekst',
   ed_illustration_theme: 'Illustratiethema',
   theme_auto: 'Automatisch (volgt het thema)',

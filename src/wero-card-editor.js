@@ -13,6 +13,7 @@ export var WERO_EDITOR_SCHEMA = [
   { name: 'show_title', selector: { boolean: {} } },
   { name: 'logo', selector: { boolean: {} } },
   { name: 'illustration', selector: { boolean: {} } },
+  { name: 'animations', selector: { boolean: {} } },
   { name: 'illustration_theme', selector: { select: { mode: 'dropdown', options: ['auto', 'day', 'night'] } } },
   { name: 'qr_size', selector: { number: { min: 100, max: 600, step: 10, mode: 'slider', unit_of_measurement: 'px' } } },
   { name: 'language', selector: { select: { mode: 'dropdown', options: [
@@ -114,7 +115,7 @@ export class WeroCardEditor extends HTMLElement {
     }
     this._form.hass = this._hass;
     this._syncSchema();
-    this._form.data = Object.assign({ show_title: true, logo: true, illustration: true, illustration_theme: 'auto', qr_size: WERO_QR_SIZE }, this.constructor.mini ? { zoom: true } : {}, this._config);
+    this._form.data = Object.assign({ show_title: true, logo: true, illustration: true, animations: true, illustration_theme: 'auto', qr_size: WERO_QR_SIZE }, this.constructor.mini ? { zoom: true } : {}, this._config);
   }
 
   _valueChanged(ev) {
@@ -127,6 +128,7 @@ export class WeroCardEditor extends HTMLElement {
     if (config.logo === true) delete config.logo;
     if (config.zoom === true) delete config.zoom;
     if (config.illustration === true) delete config.illustration;
+    if (config.animations === true) delete config.animations;
     if (config.illustration_theme === 'auto') delete config.illustration_theme;
     if (Number(config.qr_size) === WERO_QR_SIZE) delete config.qr_size;
     this._config = config;

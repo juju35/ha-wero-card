@@ -31,6 +31,7 @@ export default {
   st_received: 'Ελήφθη',
   st_off: 'Μη διαθέσιμο',
   ed_entity: 'Οντότητα κατάστασης πληρωμής (προαιρετικό)',
+  ed_animations: 'Κινούμενα σχέδια',
   ed_illustration: 'Εικονογραφημένη κεφαλίδα',
   ed_illustration_theme: 'Θέμα εικονογράφησης',
   theme_auto: 'Αυτόματο (ακολουθεί το θέμα)',

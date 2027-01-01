@@ -31,6 +31,7 @@ export default {
   st_received: 'Saņemts',
   st_off: 'Nav pieejams',
   ed_entity: 'Maksājuma statusa entītija (neobligāti)',
+  ed_animations: 'Animācijas',
   ed_illustration: 'Ilustrēta galvene',
   ed_illustration_theme: 'Ilustrācijas tēma',
   theme_auto: 'Automātiski (seko tēmai)',
