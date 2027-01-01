@@ -31,6 +31,7 @@ export default {
   st_received: 'Megérkezett',
   st_off: 'Nem elérhető',
   ed_entity: 'Fizetési állapot entitás (opcionális)',
+  ed_animations: 'Animációk',
   ed_illustration: 'Illusztrált fejléc',
   ed_illustration_theme: 'Illusztráció témája',
   theme_auto: 'Automatikus (a témát követi)',

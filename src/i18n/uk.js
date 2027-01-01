@@ -31,6 +31,7 @@ export default {
   st_received: 'Отримано',
   st_off: 'Недоступно',
   ed_entity: 'Сутність статусу платежу (необов’язково)',
+  ed_animations: 'Анімації',
   ed_illustration: 'Ілюстрований заголовок',
   ed_illustration_theme: 'Тема ілюстрації',
   theme_auto: 'Автоматично (за темою)',

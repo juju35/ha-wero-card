@@ -31,6 +31,7 @@ export default {
   st_received: 'Primit',
   st_off: 'Indisponibil',
   ed_entity: 'Entitate de stare a plății (opțional)',
+  ed_animations: 'Animații',
   ed_illustration: 'Antet ilustrat',
   ed_illustration_theme: 'Tema ilustrației',
   theme_auto: 'Automat (urmează tema)',

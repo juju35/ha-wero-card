@@ -31,6 +31,7 @@ export default {
   st_received: 'Primljeno',
   st_off: 'Nedostupno',
   ed_entity: 'Entitet statusa uplate (opciono)',
+  ed_animations: 'Animacije',
   ed_illustration: 'Ilustrovano zaglavlje',
   ed_illustration_theme: 'Tema ilustracije',
   theme_auto: 'Automatski (prati temu)',

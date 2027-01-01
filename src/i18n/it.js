@@ -31,6 +31,7 @@ export default {
   st_received: 'Ricevuto',
   st_off: 'Non disponibile',
   ed_entity: 'Entità di stato del pagamento (facoltativa)',
+  ed_animations: 'Animazioni',
   ed_illustration: 'Intestazione illustrata',
   ed_illustration_theme: "Tema dell'illustrazione",
   theme_auto: 'Automatico (segue il tema)',

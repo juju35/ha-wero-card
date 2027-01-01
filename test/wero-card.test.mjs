@@ -813,15 +813,16 @@ test("editor: the detail button toggle only in the mini card's editor, true drop
     assert.ok(!full.names.includes("zoom"));
     assert.equal(full.editor._form.data.zoom, undefined);
     const m = await names("wero-mini-card-editor");
-    assert.deepEqual(m.names, ["url", "title", "name", "entity", "show_title", "logo", "zoom", "illustration", "illustration_theme", "qr_size", "language"]);
+    assert.deepEqual(m.names, ["url", "title", "name", "entity", "show_title", "logo", "zoom", "illustration", "animations", "illustration_theme", "qr_size", "language"]);
     assert.equal(m.editor._form.data.zoom, true);
     // The illustration options, with their defaults shown and dropped from the YAML
     assert.equal(m.editor._form.data.illustration, true);
     assert.equal(m.editor._form.data.illustration_theme, "auto");
     const theme = m.editor._form.schema.find((f) => f.name === "illustration_theme");
     assert.deepEqual(Array.from(theme.selector.select.options, (o) => o.label), ["Automatic (follows the theme)", "Day", "Night"]);
-    m.editor._valueChanged({ detail: { value: { url: URL_, illustration: true, illustration_theme: "auto" } } });
+    m.editor._valueChanged({ detail: { value: { url: URL_, illustration: true, animations: true, illustration_theme: "auto" } } });
     assert.equal(m.editor._config.illustration, undefined);
+    assert.equal(m.editor._config.animations, undefined);
     assert.equal(m.editor._config.illustration_theme, undefined);
     assert.equal(m.editor._form.computeLabel({ name: "zoom" }), "Detail button");
     m.editor._valueChanged({ detail: { value: { url: URL_, zoom: true } } });
